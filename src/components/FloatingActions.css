@@ -1,0 +1,61 @@
+.floating-actions {
+  position: fixed;
+  right: 1.4rem;
+  bottom: 1.4rem;
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.floating-btn {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.floating-btn:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: var(--shadow-lg);
+}
+
+.floating-btn--whatsapp {
+  background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+  color: var(--color-white);
+  box-shadow: 0 10px 26px rgba(22, 163, 74, 0.36);
+}
+
+.floating-btn--whatsapp:hover {
+  background: linear-gradient(135deg, #15803d 0%, #166534 100%);
+}
+
+.floating-btn--top {
+  background-color: var(--color-dark-950);
+  color: var(--color-mint-200);
+  border: 1px solid rgba(110, 231, 183, 0.35);
+}
+
+.floating-btn--top:hover {
+  background-color: var(--color-emerald-700);
+  color: var(--color-white);
+}
+
+@media (max-width: 600px) {
+  .floating-actions {
+    right: 1rem;
+    bottom: 1rem;
+  }
+
+  .floating-btn {
+    width: 46px;
+    height: 46px;
+  }
+}

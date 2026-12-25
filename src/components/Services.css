@@ -1,0 +1,215 @@
+.services__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.6rem;
+}
+
+.service-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 2.15rem;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transition: transform var(--transition-base), box-shadow var(--transition-base),
+    border-color var(--transition-base);
+}
+
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3.5px;
+  background: var(--grad-accent-line);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transition-base);
+}
+
+.service-card:hover {
+  transform: translateY(-7px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: var(--color-emerald-400);
+}
+
+.service-card:hover::before {
+  transform: scaleX(1);
+}
+
+.service-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.45rem;
+}
+
+.service-card__icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 15px;
+  background: var(--grad-mint-soft);
+  border: 1px solid var(--color-mint-200);
+  color: var(--color-emerald-700);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(5, 150, 105, 0.08);
+  transition: background var(--transition-fast), color var(--transition-fast),
+    transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.service-card:hover .service-card__icon {
+  background: var(--grad-emerald);
+  color: var(--color-white);
+  border-color: transparent;
+  transform: scale(1.06) rotate(-2deg);
+  box-shadow: 0 10px 22px rgba(5, 150, 105, 0.28);
+}
+
+.service-card__index {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-emerald-700);
+  background-color: var(--color-mint-50);
+  border: 1px solid var(--color-mint-200);
+  padding: 0.22rem 0.6rem;
+  border-radius: var(--radius-full);
+}
+
+.service-card__title {
+  font-size: 1.3rem;
+  font-weight: 800;
+  margin-bottom: 0.75rem;
+}
+
+.service-card__desc {
+  font-size: 0.95rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 1.4rem;
+  line-height: 1.66;
+}
+
+.service-card__list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-bottom: 1.65rem;
+  flex-grow: 1;
+}
+
+.service-card__list li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.89rem;
+  color: var(--color-text-secondary);
+}
+
+.service-card__list svg {
+  color: var(--color-emerald-600);
+  flex-shrink: 0;
+}
+
+.service-card__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  background: none;
+  border: none;
+  border-top: 1px solid var(--color-border);
+  padding: 1rem 0 0;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--color-emerald-700);
+  cursor: pointer;
+  transition: color var(--transition-fast);
+}
+
+.service-card__link svg {
+  transition: transform var(--transition-fast);
+}
+
+.service-card__link:hover {
+  color: var(--color-dark-950);
+}
+
+.service-card__link:hover svg {
+  transform: translateX(4px);
+}
+
+/* Featured Dark CTA Card */
+.service-card--cta {
+  background: radial-gradient(circle at 90% 10%, rgba(52, 211, 153, 0.24), transparent 52%),
+    var(--grad-dark);
+  border-color: rgba(110, 231, 183, 0.22);
+  color: var(--color-white);
+  justify-content: space-between;
+}
+
+.service-card--cta::before {
+  transform: scaleX(1);
+}
+
+.service-card--cta:hover {
+  border-color: var(--color-mint-300);
+}
+
+.service-card__cta-badge {
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-mint-300);
+  background-color: rgba(110, 231, 183, 0.14);
+  border: 1px solid rgba(110, 231, 183, 0.3);
+  padding: 0.36rem 0.85rem;
+  border-radius: var(--radius-full);
+  margin-bottom: 1.25rem;
+}
+
+.service-card--cta .service-card__title {
+  color: var(--color-white);
+  font-size: 1.45rem;
+}
+
+.service-card--cta .service-card__desc {
+  color: rgba(236, 253, 245, 0.82);
+  flex-grow: 1;
+}
+
+.service-card__cta-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.service-card__cta-actions .btn {
+  width: 100%;
+}
+
+@media (max-width: 1024px) {
+  .services__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .services__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .service-card {
+    padding: 1.7rem;
+  }
+}

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#022C22"/>
+      <stop offset="100%" stop-color="#064E3B"/>
+    </linearGradient>
+    <linearGradient id="swooshGrad" x1="6" y1="50" x2="54" y2="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6EE7B7"/>
+      <stop offset="55%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <linearGradient id="bulbGrad" x1="40" y1="5" x2="40" y2="26" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6EE7B7"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Deep Green to Emerald Rounded Icon Base -->
+  <rect width="64" height="64" rx="16" fill="url(#bgGrad)"/>
+  <rect x="1" y="1" width="62" height="62" rx="15" stroke="#059669" stroke-opacity="0.45" stroke-width="2"/>
+
+  <!-- 4-Point Sparkle Star -->
+  <path d="M12.5 13.5 L13.7 16.8 L17 18 L13.7 19.2 L12.5 22.5 L11.3 19.2 L8 18 L11.3 16.8 Z" fill="#6EE7B7"/>
+
+  <!-- Creative Lightbulb with </> above H -->
+  <g stroke="url(#bulbGrad)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M40.5 5.2 V7.8" stroke-width="1.8"/>
+    <path d="M34.2 7.6 L36 9.3" stroke-width="1.8"/>
+    <path d="M46.8 7.6 L45 9.3" stroke-width="1.8"/>
+    <path d="M40.5 10.2 C36.7 10.2 34 12.9 34 16.3 C34 18.5 35.1 20.1 36.5 21.3 C37.2 21.9 37.5 22.6 37.5 23.6 H43.5 C43.5 22.6 43.8 21.9 44.5 21.3 C45.9 20.1 47 18.5 47 16.3 C47 12.9 44.3 10.2 40.5 10.2 Z" stroke-width="2" fill="rgba(110, 231, 183, 0.1)"/>
+    <path d="M38.2 25.8 H42.8" stroke-width="1.8"/>
+    <path d="M38.4 14.8 L36.6 16.5 L38.4 18.2" stroke-width="1.5"/>
+    <path d="M42.6 14.8 L44.4 16.5 L42.6 18.2" stroke-width="1.5"/>
+  </g>
+
+  <!-- Bold Interlocking "C" -->
+  <path d="M34.8 29.2 C31.8 24.9 27.1 22.5 21.8 22.5 C13.2 22.5 6.8 28.8 6.8 37 C6.8 45.2 13.2 51.5 21.8 51.5 C26.9 51.5 31.2 49.4 34 45.8 L28.8 41.8 C27.1 43.9 24.7 45 21.8 45 C17 45 13.4 41.5 13.4 37 C13.4 32.5 17 29 21.8 29 C24.7 29 27.2 30.3 29 32.6 L34.8 29.2 Z" fill="#FFFFFF"/>
+
+  <!-- </> Coding Symbol inside C -->
+  <g stroke="#6EE7B7" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20.4 33.6 L17.2 36.9 L20.4 40.2"/>
+    <path d="M26.6 33.6 L29.8 36.9 L26.6 40.2"/>
+    <path d="M24.4 32.7 L22.6 41.1"/>
+  </g>
+
+  <!-- Bold Interlocking "H" -->
+  <path d="M32.4 35 L39 29.8 V34.9 H48.4 V29.6 L55.2 24.4 V50.6 H48.4 V41 H39 V50.6 H32.4 V35 Z" fill="#FFFFFF"/>
+
+  <!-- Sweeping Orbital Swoosh -->
+  <path d="M28.6 17.5 C11.8 22.4 2.2 32.8 3.2 41.9 C4.1 49.8 15.2 52.6 29.7 47.7 C37.2 45.1 43.6 40.9 49.3 36.2 C42.7 39.8 35.4 42.8 27.9 44.5 C16.3 47 8.1 44.8 7.5 38.9 C7 32.5 14.8 24.3 28.6 17.5 Z" fill="url(#swooshGrad)"/>
+</svg>

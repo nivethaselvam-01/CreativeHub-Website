@@ -1,0 +1,68 @@
+:root {
+  /* Color Palette: White, Emerald Green, Mint Green, Dark Green */
+  --color-white: #ffffff;
+  --color-surface: #f5fbf8;
+  --color-surface-alt: #eaf7f0;
+  --color-mint-50: #ecfdf5;
+  --color-mint-100: #d1fae5;
+  --color-mint-200: #a7f3d0;
+  --color-mint-300: #6ee7b7;
+  --color-emerald-400: #34d399;
+  --color-emerald-500: #10b981;
+  --color-emerald-600: #059669;
+  --color-emerald-700: #047857;
+  --color-dark-800: #065f46;
+  --color-dark-900: #064e3b;
+  --color-dark-950: #022c22;
+
+  /* Neutrals (subtle green-slate harmony) */
+  --color-text-primary: #071e17;
+  --color-text-secondary: #344e45;
+  --color-text-muted: #587268;
+  --color-border: #d5eae0;
+  --color-border-strong: #b0dcc6;
+
+  /* Gradients */
+  --grad-emerald: linear-gradient(135deg, #047857 0%, #059669 48%, #10b981 100%);
+  --grad-emerald-hover: linear-gradient(135deg, #065f46 0%, #047857 50%, #059669 100%);
+  --grad-mint-soft: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+  --grad-dark: linear-gradient(155deg, #022c22 0%, #053e30 52%, #064e3b 100%);
+  --grad-accent-line: linear-gradient(90deg, #059669 0%, #34d399 55%, #a7f3d0 100%);
+
+  /* Semantic */
+  --color-error: #dc2626;
+  --color-error-bg: #fef2f2;
+  --color-success: #059669;
+  --color-success-bg: #ecfdf5;
+
+  /* Typography */
+  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Radii */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 3px rgba(2, 44, 34, 0.05);
+  --shadow-sm: 0 6px 18px rgba(2, 44, 34, 0.06);
+  --shadow-md: 0 14px 34px rgba(2, 44, 34, 0.09);
+  --shadow-lg: 0 24px 56px rgba(2, 44, 34, 0.14);
+  --shadow-card: 0 4px 20px rgba(2, 44, 34, 0.05), 0 1px 2px rgba(2, 44, 34, 0.04);
+  --shadow-card-hover: 0 20px 44px rgba(2, 44, 34, 0.11), 0 4px 12px rgba(5, 150, 105, 0.08);
+  --shadow-emerald: 0 10px 26px rgba(5, 150, 105, 0.28);
+
+  /* Layout */
+  --container-max: 1220px;
+  --nav-height: 78px;
+
+  /* Transitions */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 190ms var(--ease-out);
+  --transition-base: 300ms var(--ease-out);
+  --transition-slow: 540ms var(--ease-out);
+}

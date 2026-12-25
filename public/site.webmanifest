@@ -1,0 +1,22 @@
+{
+  "name": "CreativeHub | Ideas Into Innovation",
+  "short_name": "CreativeHub",
+  "description": "CreativeHub designs and builds modern websites, scalable web applications, college & final year software projects, and UI/UX solutions.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#022C22",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
