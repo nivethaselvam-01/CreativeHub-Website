@@ -1,0 +1,426 @@
+.coverflow {
+  position: relative;
+  width: 100%;
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+}
+
+.coverflow:focus-visible {
+  outline: 2px solid var(--color-emerald-500);
+  outline-offset: 6px;
+  border-radius: var(--radius-xl);
+}
+
+.coverflow__stage {
+  --mx: 0;
+  --my: 0;
+  --gx: 50%;
+  --gy: 35%;
+  --sheen: 0;
+
+  position: relative;
+  width: 100%;
+  height: 296px;
+  perspective: 1200px;
+  overflow: visible;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Soft breathing ground shadow under floating 3D center card */
+.coverflow__floor-shadow {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  width: 52%;
+  max-width: 310px;
+  height: 26px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(2, 44, 34, 0.24) 0%,
+    rgba(5, 150, 105, 0.14) 48%,
+    transparent 74%
+  );
+  filter: blur(8px);
+  pointer-events: none;
+  z-index: 1;
+  transform: translateX(calc(-50% + var(--mx) * -10px));
+  animation: shadowBreathe 5.4s ease-in-out infinite;
+}
+
+.coverflow__slide {
+  position: absolute;
+  width: 58%;
+  max-width: 350px;
+  padding: 0;
+  border: none;
+  background: none;
+  text-align: left;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+  transition: transform 680ms var(--ease-out), opacity 540ms var(--ease-out),
+    filter 540ms var(--ease-out);
+}
+
+/* Independent mouse-parallax layer (60 FPS, zero transition fight) */
+.coverflow__parallax {
+  width: 100%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Independent continuous floating layer */
+.coverflow__float {
+  width: 100%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Floating 3D Glass Card */
+.coverflow__card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 20px;
+  overflow: hidden;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(236, 253, 245, 0.18) 100%
+  );
+  border: 1.5px solid rgba(176, 220, 198, 0.72);
+  box-shadow: 0 20px 44px rgba(2, 44, 34, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  transition: border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.coverflow__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Dynamic Specular Glass Reflection */
+.coverflow__sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    300px circle at var(--gx) var(--gy),
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(110, 231, 183, 0.14) 35%,
+    transparent 70%
+  );
+  opacity: calc(0.18 + var(--sheen) * 0.82);
+  mix-blend-mode: screen;
+}
+
+.coverflow__caption {
+  position: absolute;
+  left: 0.65rem;
+  right: 0.65rem;
+  bottom: 0.65rem;
+  padding: 0.56rem 0.82rem;
+  border-radius: 13px;
+  background: rgba(2, 44, 34, 0.76);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(110, 231, 183, 0.34);
+  box-shadow: 0 8px 20px rgba(2, 44, 34, 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 340ms var(--ease-out), transform 340ms var(--ease-out);
+}
+
+.coverflow__category {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-mint-300);
+}
+
+.coverflow__title {
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-white);
+  line-height: 1.25;
+}
+
+/* =========================================================
+   3D Coverflow Depth Levels, Mouse Parallax & Floating
+   ========================================================= */
+
+/* Center Floating 3D Glass Card */
+.coverflow__slide.is-center {
+  z-index: 5;
+  opacity: 1;
+  cursor: default;
+  transform: translateX(0) translateZ(20px) rotateY(0deg) scale(1);
+}
+
+.coverflow__slide.is-center .coverflow__parallax {
+  transform: translate3d(
+      calc(var(--mx) * 10px),
+      calc(var(--my) * 8px),
+      0
+    )
+    rotateY(calc(var(--mx) * 10deg))
+    rotateX(calc(var(--my) * -8deg));
+}
+
+.coverflow__slide.is-center .coverflow__float {
+  animation: floatCenter 5.4s ease-in-out infinite;
+}
+
+.coverflow__slide.is-center .coverflow__card {
+  border: 2px solid rgba(52, 211, 153, 0.85);
+  box-shadow: 0 28px 58px rgba(2, 44, 34, 0.26),
+    0 0 28px rgba(16, 185, 129, 0.28),
+    0 0 0 1px rgba(110, 231, 183, 0.5),
+    inset 0 1px 1px rgba(255, 255, 255, 0.65);
+}
+
+.coverflow__slide.is-center .coverflow__caption {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Immediate Left & Right Cards (Mid Z-Depth + Opposing Parallax) */
+.coverflow__slide.is-left-1 {
+  z-index: 4;
+  opacity: 0.92;
+  filter: brightness(0.93) saturate(0.94);
+  transform: translateX(-56%) translateZ(-95px) rotateY(36deg) scale(0.8);
+}
+
+.coverflow__slide.is-right-1 {
+  z-index: 4;
+  opacity: 0.92;
+  filter: brightness(0.93) saturate(0.94);
+  transform: translateX(56%) translateZ(-95px) rotateY(-36deg) scale(0.8);
+}
+
+.coverflow__slide.is-left-1 .coverflow__parallax,
+.coverflow__slide.is-right-1 .coverflow__parallax {
+  transform: translate3d(
+      calc(var(--mx) * -12px),
+      calc(var(--my) * -6px),
+      0
+    )
+    rotateY(calc(var(--mx) * 7deg))
+    rotateX(calc(var(--my) * -5deg));
+}
+
+.coverflow__slide.is-left-1 .coverflow__float {
+  animation: floatSideLeft 6.2s ease-in-out infinite;
+}
+
+.coverflow__slide.is-right-1 .coverflow__float {
+  animation: floatSideRight 6.6s ease-in-out infinite;
+}
+
+.coverflow__slide.is-left-1:hover {
+  opacity: 1;
+  filter: brightness(1);
+  transform: translateX(-53%) translateZ(-60px) rotateY(28deg) scale(0.84);
+}
+
+.coverflow__slide.is-right-1:hover {
+  opacity: 1;
+  filter: brightness(1);
+  transform: translateX(53%) translateZ(-60px) rotateY(-28deg) scale(0.84);
+}
+
+.coverflow__slide.is-left-1:hover .coverflow__card,
+.coverflow__slide.is-right-1:hover .coverflow__card {
+  border-color: rgba(52, 211, 153, 0.7);
+  box-shadow: 0 22px 44px rgba(2, 44, 34, 0.24), 0 0 18px rgba(16, 185, 129, 0.2);
+}
+
+/* Outer Wing Cards (Deepest Z-Depth + Subtle Counter Parallax) */
+.coverflow__slide.is-left-2 {
+  z-index: 3;
+  opacity: 0.42;
+  filter: brightness(0.84) saturate(0.85);
+  transform: translateX(-82%) translateZ(-185px) rotateY(46deg) scale(0.64);
+}
+
+.coverflow__slide.is-right-2 {
+  z-index: 3;
+  opacity: 0.42;
+  filter: brightness(0.84) saturate(0.85);
+  transform: translateX(82%) translateZ(-185px) rotateY(-46deg) scale(0.64);
+}
+
+.coverflow__slide.is-left-2 .coverflow__parallax,
+.coverflow__slide.is-right-2 .coverflow__parallax {
+  transform: translate3d(
+      calc(var(--mx) * -18px),
+      calc(var(--my) * -8px),
+      0
+    )
+    rotateY(calc(var(--mx) * 4deg));
+}
+
+.coverflow__slide.is-left-2:hover,
+.coverflow__slide.is-right-2:hover {
+  opacity: 0.74;
+}
+
+.coverflow__slide.is-hidden-left {
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-115%) translateZ(-230px) rotateY(54deg) scale(0.5);
+}
+
+.coverflow__slide.is-hidden-right {
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(115%) translateZ(-230px) rotateY(-54deg) scale(0.5);
+}
+
+/* Smooth Continuous Floating Keyframes (GPU-composited transform only) */
+@keyframes floatCenter {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes floatSideLeft {
+  0%,
+  100% {
+    transform: translateY(3px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes floatSideRight {
+  0%,
+  100% {
+    transform: translateY(-4px);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+@keyframes shadowBreathe {
+  0%,
+  100% {
+    opacity: 0.85;
+    transform: translateX(calc(-50% + var(--mx) * -10px)) scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: translateX(calc(-50% + var(--mx) * -10px)) scale(0.88);
+  }
+}
+
+/* Tablet */
+@media (max-width: 980px) {
+  .coverflow__stage {
+    height: 300px;
+  }
+
+  .coverflow__slide {
+    width: 56%;
+    max-width: 390px;
+  }
+
+  .coverflow__slide.is-left-1 {
+    transform: translateX(-56%) translateZ(-90px) rotateY(36deg) scale(0.8);
+  }
+
+  .coverflow__slide.is-right-1 {
+    transform: translateX(56%) translateZ(-90px) rotateY(-36deg) scale(0.8);
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .coverflow__stage {
+    height: 205px;
+  }
+
+  .coverflow__slide {
+    width: 68%;
+    max-width: 250px;
+  }
+
+  .coverflow__slide.is-left-1 {
+    transform: translateX(-52%) translateZ(-80px) rotateY(34deg) scale(0.78);
+  }
+
+  .coverflow__slide.is-right-1 {
+    transform: translateX(52%) translateZ(-80px) rotateY(-34deg) scale(0.78);
+  }
+
+  .coverflow__slide.is-left-2,
+  .coverflow__slide.is-right-2 {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .coverflow__caption {
+    left: 0.45rem;
+    right: 0.45rem;
+    bottom: 0.45rem;
+    padding: 0.4rem 0.6rem;
+  }
+
+  .coverflow__category {
+    font-size: 0.56rem;
+  }
+
+  .coverflow__title {
+    font-size: 0.72rem;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .coverflow__slide {
+    transition: opacity 200ms ease;
+  }
+
+  .coverflow__float,
+  .coverflow__floor-shadow {
+    animation: none !important;
+  }
+
+  .coverflow__parallax {
+    transform: none !important;
+  }
+
+  .coverflow__slide.is-left-1,
+  .coverflow__slide.is-right-1,
+  .coverflow__slide.is-left-2,
+  .coverflow__slide.is-right-2 {
+    transform: translateX(0) scale(0.92);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .coverflow__slide.is-center {
+    transform: none;
+  }
+}

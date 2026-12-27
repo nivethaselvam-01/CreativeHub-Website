@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, CheckCircle2, Eye, MessageCircle, Sparkles, X } from 'lucide-react';
 import { CONTACT_INFO, WORK_CATEGORIES, WORKS } from '../data/siteData';
-import { WorkMockup } from './Illustrations';
+import { Tilt3D } from './Tilt3D';
 import './Works.css';
 
 export function Works({ onRequestSimilar }) {
@@ -102,7 +102,7 @@ export function Works({ onRequestSimilar }) {
 
         <div className="works__grid">
           {filteredWorks.map((work) => (
-            <article key={work.id} className="work-card">
+            <Tilt3D key={work.id} as="article" maxTilt={4.5} scale={1.012} className="work-card">
               <div
                 className="work-card__media"
                 onClick={() => openWorkModal(work)}
@@ -123,7 +123,15 @@ export function Works({ onRequestSimilar }) {
                   <span className="work-card__url">{work.id}.creativehub</span>
                 </div>
                 <div className="work-card__viewport">
-                  <WorkMockup type={work.mockupType} />
+                  <img
+                    src={work.image}
+                    alt={work.imageAlt || work.title}
+                    className="work-mockup-img"
+                    width="960"
+                    height="540"
+                    loading="lazy"
+                    decoding="async"
+                  />
                   <div className="work-card__overlay">
                     <span className="work-card__overlay-pill">
                       <Eye size={15} />
@@ -157,7 +165,7 @@ export function Works({ onRequestSimilar }) {
                   </button>
                 </div>
               </div>
-            </article>
+            </Tilt3D>
           ))}
         </div>
       </div>
@@ -183,7 +191,14 @@ export function Works({ onRequestSimilar }) {
             </button>
 
             <div className="work-modal__preview">
-              <WorkMockup type={selectedWork.mockupType} />
+              <img
+                src={selectedWork.image}
+                alt={selectedWork.imageAlt || selectedWork.title}
+                className="work-mockup-img"
+                width="960"
+                height="540"
+                decoding="async"
+              />
             </div>
 
             <div className="work-modal__content">

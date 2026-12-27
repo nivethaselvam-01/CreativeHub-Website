@@ -174,6 +174,160 @@ export function AboutIllustration() {
   );
 }
 
+export function AboutTechDecor() {
+  return (
+    <svg
+      viewBox="0 0 420 260"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      role="img"
+      aria-label="Abstract 3D floating glass UI panels and emerald geometric shapes"
+      className="about__tech-svg"
+    >
+      <defs>
+        <linearGradient id="atdGlassWhite" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.92" />
+          <stop offset="100%" stopColor="#ECFDF5" stopOpacity="0.65" />
+        </linearGradient>
+        <linearGradient id="atdGlassMint" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#D1FAE5" stopOpacity="0.72" />
+          <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0.48" />
+        </linearGradient>
+        <linearGradient id="atdEmeraldCard" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#064E3B" stopOpacity="0.95" />
+          <stop offset="100%" stopColor="#059669" stopOpacity="0.9" />
+        </linearGradient>
+        <linearGradient id="atdCurveFill" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stopColor="#10B981" stopOpacity="0.32" />
+          <stop offset="100%" stopColor="#6EE7B7" stopOpacity="0.02" />
+        </linearGradient>
+        <radialGradient id="atdSphere1" cx="32%" cy="28%" r="70%">
+          <stop offset="0%" stopColor="#FFFFFF" />
+          <stop offset="35%" stopColor="#6EE7B7" />
+          <stop offset="100%" stopColor="#059669" />
+        </radialGradient>
+        <radialGradient id="atdSphere2" cx="35%" cy="30%" r="70%">
+          <stop offset="0%" stopColor="#ECFDF5" />
+          <stop offset="45%" stopColor="#34D399" />
+          <stop offset="100%" stopColor="#064E3B" />
+        </radialGradient>
+        <radialGradient id="atdFloorShadow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#059669" stopOpacity="0.16" />
+          <stop offset="60%" stopColor="#6EE7B7" stopOpacity="0.08" />
+          <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+        </radialGradient>
+        <filter id="atdSoftShadow" x="-18%" y="-18%" width="136%" height="145%">
+          <feDropShadow dx="0" dy="12" stdDeviation="10" floodColor="#022C22" floodOpacity="0.11" />
+        </filter>
+      </defs>
+
+      {/* Soft Ambient Floor Glow */}
+      <ellipse cx="210" cy="226" rx="168" ry="26" fill="url(#atdFloorShadow)" />
+
+      {/* Subtle Isometric Base Grid Plane */}
+      <g opacity="0.72">
+        <path
+          d="M210 132 L364 188 L210 242 L56 188 Z"
+          fill="url(#atdGlassMint)"
+          stroke="#A7F3D0"
+          strokeWidth="1.2"
+        />
+        <path d="M133 160 L287 215" stroke="#6EE7B7" strokeOpacity="0.45" strokeWidth="1" />
+        <path d="M287 160 L133 215" stroke="#6EE7B7" strokeOpacity="0.45" strokeWidth="1" />
+        <path d="M171 146 L325 201" stroke="#6EE7B7" strokeOpacity="0.3" strokeWidth="1" />
+        <path d="M249 146 L95 201" stroke="#6EE7B7" strokeOpacity="0.3" strokeWidth="1" />
+      </g>
+
+      {/* Rear Floating Transparent Wireframe Glass Screen */}
+      <g className="about__tech-layer about__tech-layer--back" filter="url(#atdSoftShadow)">
+        <path
+          d="M92 66 L224 22 C230 20 236 24 236 30 L236 112 C236 118 231 124 224 126 L92 170 C86 172 80 168 80 162 L80 80 C80 74 85 68 92 66 Z"
+          fill="url(#atdGlassWhite)"
+          stroke="#A7F3D0"
+          strokeWidth="1.4"
+        />
+        <path d="M98 86 L154 67" stroke="#059669" strokeOpacity="0.55" strokeWidth="4" strokeLinecap="round" />
+        <path d="M98 102 L198 69" stroke="#6EE7B7" strokeOpacity="0.8" strokeWidth="3" strokeLinecap="round" />
+        <path d="M98 116 L180 89" stroke="#A7F3D0" strokeWidth="3" strokeLinecap="round" />
+        <path d="M98 134 L144 119 L144 139 L98 154 Z" fill="#D1FAE5" fillOpacity="0.7" />
+        <path d="M156 114 L214 95 L214 115 L156 134 Z" fill="#ECFDF5" stroke="#A7F3D0" strokeWidth="1" />
+      </g>
+
+      {/* Center Main Floating Frosted Glass UI Dashboard Panel */}
+      <g className="about__tech-layer about__tech-layer--mid" filter="url(#atdSoftShadow)">
+        <path
+          d="M156 88 L314 36 C321 34 328 38 328 45 L328 144 C328 151 322 158 314 160 L156 212 C149 214 142 210 142 203 L142 104 C142 97 148 90 156 88 Z"
+          fill="url(#atdGlassWhite)"
+          stroke="#34D399"
+          strokeWidth="1.5"
+        />
+        {/* Top Window Dots */}
+        <circle cx="162" cy="105" r="3.2" fill="#059669" />
+        <circle cx="174" cy="101" r="3.2" fill="#34D399" />
+        <circle cx="186" cy="97" r="3.2" fill="#A7F3D0" />
+        <path d="M256 73 L308 56" stroke="#064E3B" strokeOpacity="0.22" strokeWidth="5" strokeLinecap="round" />
+
+        {/* Flowing Emerald Analytics Spline inside Glass Panel */}
+        <path
+          d="M160 184 Q196 142 224 148 T276 112 T312 88 L312 144 L160 194 Z"
+          fill="url(#atdCurveFill)"
+        />
+        <path
+          d="M160 184 Q196 142 224 148 T276 112 T312 88"
+          stroke="#059669"
+          strokeWidth="2.8"
+          strokeLinecap="round"
+          fill="none"
+        />
+        <circle cx="224" cy="148" r="4.2" fill="#FFFFFF" stroke="#059669" strokeWidth="2.2" />
+        <circle cx="276" cy="112" r="4.2" fill="#FFFFFF" stroke="#10B981" strokeWidth="2.2" />
+        <circle cx="312" cy="88" r="4.6" fill="#10B981" stroke="#FFFFFF" strokeWidth="2" />
+      </g>
+
+      {/* Foreground Deep Emerald Code Module Card */}
+      <g className="about__tech-layer about__tech-layer--front" filter="url(#atdSoftShadow)">
+        <path
+          d="M256 148 L354 115 C360 113 366 117 366 123 L366 174 C366 180 361 186 354 188 L256 221 C250 223 244 219 244 213 L244 162 C244 156 249 150 256 148 Z"
+          fill="url(#atdEmeraldCard)"
+          stroke="#6EE7B7"
+          strokeWidth="1.3"
+        />
+        {/* Crisp </> Coding Glyph */}
+        <path
+          d="M276 173 L266 182 L276 187"
+          stroke="#6EE7B7"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M294 167 L304 169 L294 181"
+          stroke="#6EE7B7"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path d="M287 166 L282 186" stroke="#FFFFFF" strokeWidth="2.1" strokeLinecap="round" />
+        <path d="M318 156 L350 145" stroke="#ECFDF5" strokeOpacity="0.85" strokeWidth="3.5" strokeLinecap="round" />
+        <path d="M318 168 L342 160" stroke="#A7F3D0" strokeOpacity="0.65" strokeWidth="3" strokeLinecap="round" />
+      </g>
+
+      {/* Floating 3D Geometric Emerald & Mint Crystal Spheres */}
+      <g className="about__tech-sphere about__tech-sphere--1">
+        <circle cx="72" cy="144" r="13" fill="url(#atdSphere1)" />
+        <circle cx="67.5" cy="139.5" r="3.5" fill="#FFFFFF" fillOpacity="0.7" />
+      </g>
+      <g className="about__tech-sphere about__tech-sphere--2">
+        <circle cx="364" cy="76" r="10.5" fill="url(#atdSphere2)" />
+        <circle cx="360.5" cy="72.5" r="2.8" fill="#FFFFFF" fillOpacity="0.75" />
+      </g>
+      <g className="about__tech-sphere about__tech-sphere--3">
+        <circle cx="116" cy="204" r="7.5" fill="url(#atdSphere1)" />
+      </g>
+    </svg>
+  );
+}
+
 export function WorkMockup({ type }) {
   switch (type) {
     case 'portal':

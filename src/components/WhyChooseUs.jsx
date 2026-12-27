@@ -11,6 +11,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { CONTACT_INFO, WHY_CHOOSE_US } from '../data/siteData';
+import { Tilt3D } from './Tilt3D';
 import './WhyChooseUs.css';
 
 const ICON_MAP = {
@@ -57,8 +58,10 @@ export function WhyChooseUs({ onStartProject }) {
           {WHY_CHOOSE_US.map((item, idx) => {
             const Icon = ICON_MAP[item.icon] || ShieldCheck;
             return (
-              <div
+              <Tilt3D
                 key={item.title}
+                maxTilt={5}
+                scale={1.015}
                 className={`why-card reveal reveal-delay-${(idx % 3) + 1}`}
               >
                 <div className="why-card__icon">
@@ -66,7 +69,7 @@ export function WhyChooseUs({ onStartProject }) {
                 </div>
                 <h3 className="why-card__title">{item.title}</h3>
                 <p className="why-card__desc">{item.description}</p>
-              </div>
+              </Tilt3D>
             );
           })}
         </div>

@@ -14,9 +14,10 @@ html {
 
 body {
   font-family: var(--font-body);
+  font-weight: 400;
   color: var(--color-text-primary);
   background-color: var(--color-white);
-  line-height: 1.65;
+  line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
@@ -28,16 +29,26 @@ body {
   color: var(--color-dark-950);
 }
 
+/* Titles: Playfair Display – Bold (700) */
 h1,
-h2,
+h2 {
+  font-family: var(--font-title);
+  font-weight: 700;
+  color: var(--color-text-primary);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+/* Subheadings: Poppins – SemiBold (600) */
 h3,
 h4,
 h5,
 h6 {
-  font-family: var(--font-display);
+  font-family: var(--font-body);
+  font-weight: 600;
   color: var(--color-text-primary);
-  line-height: 1.18;
-  letter-spacing: -0.028em;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
 }
 
 a {
@@ -126,33 +137,37 @@ svg {
 }
 
 .section-title {
-  font-size: clamp(2.05rem, 3.8vw, 3rem);
-  font-weight: 800;
-  margin-bottom: 1.05rem;
+  font-family: var(--font-title);
+  font-size: clamp(2.15rem, 3.9vw, 3.15rem);
+  font-weight: 700;
+  margin-bottom: 1.1rem;
   line-height: 1.14;
 }
 
 .section-subtitle {
-  font-size: 1.075rem;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 1.04rem;
   color: var(--color-text-secondary);
-  line-height: 1.72;
+  line-height: 1.75;
 }
 
 .section--dark .section-subtitle {
   color: rgba(236, 253, 245, 0.8);
 }
 
-/* Reusable Buttons */
+/* Reusable Buttons: Poppins – Medium (500) */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.55rem;
-  padding: 0.88rem 1.6rem;
+  padding: 0.88rem 1.65rem;
   border-radius: var(--radius-full);
-  font-weight: 600;
+  font-family: var(--font-body);
+  font-weight: 500;
   font-size: 0.94rem;
-  letter-spacing: -0.005em;
+  letter-spacing: 0.005em;
   border: 1.5px solid transparent;
   cursor: pointer;
   transition: transform var(--transition-fast), box-shadow var(--transition-fast),
@@ -212,7 +227,7 @@ svg {
 .btn--mint {
   background: linear-gradient(135deg, var(--color-mint-300), var(--color-mint-200));
   color: var(--color-dark-950);
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .btn--mint:hover {
@@ -285,6 +300,40 @@ svg {
   box-shadow: 0 0 10px rgba(16, 185, 129, 0.45);
 }
 
+/* Lightweight Modern 3D Tilt & Depth System */
+.tilt-3d {
+  position: relative;
+  transform-style: preserve-3d;
+  transform: perspective(1000px) rotateX(var(--tilt-rx, 0deg)) rotateY(var(--tilt-ry, 0deg))
+    scale3d(var(--tilt-scale, 1), var(--tilt-scale, 1), var(--tilt-scale, 1));
+  transition: transform 260ms var(--ease-out), box-shadow var(--transition-base),
+    border-color var(--transition-base);
+  will-change: transform;
+}
+
+.tilt-3d__glare {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--glare-opacity, 0);
+  background: radial-gradient(
+    360px circle at var(--glare-x, 50%) var(--glare-y, 50%),
+    rgba(110, 231, 183, 0.2),
+    transparent 65%
+  );
+  transition: opacity 240ms ease-out;
+  z-index: 3;
+}
+
+.tilt-3d__layer {
+  transform: translateZ(26px);
+}
+
+.tilt-3d__layer--high {
+  transform: translateZ(44px);
+}
+
 /* Official CreativeHub CH Monogram Logo */
 .ch-logo {
   display: inline-flex;
@@ -304,10 +353,10 @@ svg {
 .ch-logo__wordmark {
   display: inline-flex;
   align-items: baseline;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 1.38rem;
-  letter-spacing: -0.035em;
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 1.42rem;
+  letter-spacing: -0.02em;
   line-height: 1;
 }
 
@@ -347,6 +396,15 @@ svg {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+
+  .tilt-3d {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .tilt-3d__glare {
+    display: none !important;
   }
 
   *,

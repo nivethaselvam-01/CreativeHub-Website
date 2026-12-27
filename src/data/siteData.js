@@ -127,6 +127,8 @@ export const WORKS = [
     title: 'CampusFlow Academic Portal',
     category: 'Academic Projects',
     mockupType: 'portal',
+    image: '/images/work-campusflow.jpg',
+    imageAlt: 'CampusFlow Academic Portal dashboard displayed on a modern laptop',
     summary:
       'A unified student and faculty management system for attendance tracking, assignment submissions, and internal assessment reports.',
     details:
@@ -144,6 +146,8 @@ export const WORKS = [
     title: 'MediSync Clinic Web App',
     category: 'Web Apps',
     mockupType: 'clinic',
+    image: '/images/work-medisync.jpg',
+    imageAlt: 'MediSync clinic appointment scheduling web application interface',
     summary:
       'An appointment booking and patient queue management web application tailored for clinics and diagnostic centers.',
     details:
@@ -161,6 +165,8 @@ export const WORKS = [
     title: 'GreenLeaf Organic Storefront',
     category: 'Websites',
     mockupType: 'commerce',
+    image: '/images/work-greenleaf.jpg',
+    imageAlt: 'GreenLeaf organic e-commerce storefront on laptop and mobile',
     summary:
       'A clean, conversion-focused e-commerce website featuring category filtering, instant cart updates, and mobile-friendly checkout flows.',
     details:
@@ -178,6 +184,8 @@ export const WORKS = [
     title: 'SmartTrack Expense & Budget System',
     category: 'Academic Projects',
     mockupType: 'analytics',
+    image: '/images/work-smarttrack.jpg',
+    imageAlt: 'SmartTrack expense and budget analytics dashboard in dark emerald UI',
     summary:
       'A final-year capstone web application with interactive spending charts, monthly budget limits, and categorized financial insights.',
     details:
@@ -195,6 +203,8 @@ export const WORKS = [
     title: 'FinPulse Mobile & Web UI Kit',
     category: 'UI/UX',
     mockupType: 'uikit',
+    image: '/images/work-finpulse.jpg',
+    imageAlt: 'FinPulse mobile and web UI/UX design system components',
     summary:
       'A cohesive multi-screen UI/UX design system built for modern financial tracking apps with accessible contrast and reusable components.',
     details:
@@ -212,6 +222,8 @@ export const WORKS = [
     title: 'CraftSpace Studio Website',
     category: 'Websites',
     mockupType: 'studio',
+    image: '/images/work-craftspace.jpg',
+    imageAlt: 'CraftSpace architecture and interior design portfolio website',
     summary:
       'A modern architecture and interior design portfolio website combining bold typography, project galleries, and direct inquiry workflows.',
     details:

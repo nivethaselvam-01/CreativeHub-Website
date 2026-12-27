@@ -11,6 +11,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { CONTACT_INFO, SERVICES } from '../data/siteData';
+import { Tilt3D } from './Tilt3D';
 import './Services.css';
 
 const ICON_MAP = {
@@ -54,8 +55,11 @@ export function Services({ onSelectService }) {
           {SERVICES.map((service, index) => {
             const Icon = ICON_MAP[service.icon] || Globe;
             return (
-              <article
+              <Tilt3D
                 key={service.id}
+                as="article"
+                maxTilt={5}
+                scale={1.015}
                 className={`service-card reveal reveal-delay-${(index % 3) + 1}`}
               >
                 <div className="service-card__top">
@@ -85,12 +89,17 @@ export function Services({ onSelectService }) {
                   <span>Inquire About This</span>
                   <ArrowRight size={16} />
                 </button>
-              </article>
+              </Tilt3D>
             );
           })}
 
           {/* Featured Custom Project CTA Card to balance the 3x2 grid */}
-          <article className="service-card service-card--cta reveal reveal-delay-3">
+          <Tilt3D
+            as="article"
+            maxTilt={5}
+            scale={1.015}
+            className="service-card service-card--cta reveal reveal-delay-3"
+          >
             <div className="service-card__cta-badge">Custom Build</div>
             <h3 className="service-card__title">Have a Unique Project Idea?</h3>
             <p className="service-card__desc">
@@ -116,7 +125,7 @@ export function Services({ onSelectService }) {
                 <span>Chat on WhatsApp</span>
               </a>
             </div>
-          </article>
+          </Tilt3D>
         </div>
       </div>
     </section>

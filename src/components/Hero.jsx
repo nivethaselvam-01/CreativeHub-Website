@@ -6,11 +6,10 @@ import {
   Layers,
   MessageCircle,
   Palette,
-  ShieldCheck,
-  Smartphone,
 } from 'lucide-react';
 import { CONTACT_INFO } from '../data/siteData';
-import { HeroIllustration } from './Illustrations';
+import { HeroCoverflow } from './HeroCoverflow';
+import { HeroLightWaves } from './HeroLightWaves';
 import './Hero.css';
 
 const CAPABILITY_STRIP = [
@@ -57,9 +56,7 @@ export function Hero({ onStartProject }) {
 
   return (
     <section id="home" className="hero">
-      <div className="hero__bg-pattern" aria-hidden="true" />
-      <div className="hero__orb hero__orb--top" aria-hidden="true" />
-      <div className="hero__orb hero__orb--bottom" aria-hidden="true" />
+      <HeroLightWaves />
 
       <div className="container hero__container">
         <div className="hero__grid">
@@ -110,33 +107,7 @@ export function Hero({ onStartProject }) {
           </div>
 
           <div className="hero__visual">
-            <div className="hero__visual-frame">
-              <div className="hero__visual-glow" aria-hidden="true" />
-              <div className="hero__visual-card">
-                <HeroIllustration />
-              </div>
-
-              {/* Floating Agency Engineering Chips */}
-              <div className="hero__float-chip hero__float-chip--top" aria-hidden="true">
-                <span className="hero__float-icon">
-                  <ShieldCheck size={16} />
-                </span>
-                <div>
-                  <strong>Clean Architecture</strong>
-                  <span>Modular &amp; maintainable</span>
-                </div>
-              </div>
-
-              <div className="hero__float-chip hero__float-chip--bottom" aria-hidden="true">
-                <span className="hero__float-icon">
-                  <Smartphone size={16} />
-                </span>
-                <div>
-                  <strong>Responsive Ready</strong>
-                  <span>Mobile, tablet &amp; desktop</span>
-                </div>
-              </div>
-            </div>
+            <HeroCoverflow />
           </div>
         </div>
 

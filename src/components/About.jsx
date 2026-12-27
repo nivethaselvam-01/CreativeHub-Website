@@ -1,7 +1,8 @@
 import React from 'react';
 import { Layers, Sparkles, Target, Users } from 'lucide-react';
 import { PROCESS_STEPS } from '../data/siteData';
-import { AboutIllustration } from './Illustrations';
+import { AboutTechDecor } from './Illustrations';
+import { Tilt3D } from './Tilt3D';
 import './About.css';
 
 const PILLARS = [
@@ -27,8 +28,27 @@ export function About() {
     <section id="about" className="section">
       <div className="container">
         <div className="about__grid">
-          <div className="about__visual reveal">
-            <AboutIllustration />
+          <div className="about__visual-wrap reveal">
+            <div className="about__visual-glow" aria-hidden="true" />
+            <div className="about__float">
+              <Tilt3D className="about__visual" maxTilt={4.5} scale={1.012}>
+                <img
+                  src="/images/about-studio.jpg"
+                  alt="CreativeHub collaborative software engineering and design architecture"
+                  className="about__photo"
+                  width="1200"
+                  height="900"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </Tilt3D>
+            </div>
+            <div className="about__floor-shadow" aria-hidden="true" />
+
+            {/* Complementary Secondary 3D Technology Illustration */}
+            <div className="about__tech-decor" aria-hidden="true">
+              <AboutTechDecor />
+            </div>
           </div>
 
           <div className="about__content reveal reveal-delay-1">
